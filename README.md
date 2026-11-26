@@ -24,6 +24,10 @@ npm test                                     # 도메인 로직 테스트 (in-me
 
 선택: `DB_POOL_MAX`(기본 5) — 서버리스 인스턴스당 DB 연결 수.
 
+현재 배포: Vercel 프로젝트 `prediction-kang88` → https://prediction.kang88.io
+DB는 Neon(`prediction-kang88-db`, 싱가포르 `sin1`), 서버 함수도 `vercel.json`에서 `sin1`로 고정(DB와 같은 리전).
+`main`에 push하면 자동으로 프로덕션 배포된다.
+
 ## 운영 순서
 
 | 시점 | 할 일 (운영자 화면) |
