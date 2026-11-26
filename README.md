@@ -28,6 +28,17 @@ npm test                                     # 도메인 로직 테스트 (in-me
 DB는 Neon(`prediction-kang88-db`, 싱가포르 `sin1`), 서버 함수도 `vercel.json`에서 `sin1`로 고정(DB와 같은 리전).
 `main`에 push하면 자동으로 프로덕션 배포된다.
 
+## 리허설 후 초기화
+
+모든 참가자·예측·결과·팔찌·설정을 지우고 처음 상태로 되돌린다(되돌릴 수 없음). 테이블 구조는 유지되어 서버 재시작이 필요 없다.
+
+```bash
+npx vercel env pull .env.prod --environment production   # 운영 DB 주소 받기 (.env* 는 git 제외)
+set -a; . ./.env.prod; set +a
+npm run db:reset -- --confirm-reset
+rm .env.prod
+```
+
 ## 운영 순서
 
 | 시점 | 할 일 (운영자 화면) |

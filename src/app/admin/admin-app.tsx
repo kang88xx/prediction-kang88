@@ -932,7 +932,7 @@ function Verify({ overview, act }: Props) {
                   {data?.targets.map((t: any) => (
                     <tr key={t.participant_id}>
                       <td className="num">{t.public_no}</td>
-                      <td>{roleText(t.role)}</td>
+                      <td className="nowrap">{roleText(t.role)}</td>
                       <td className="num">{t.score}</td>
                       <td>@{t.telegram}</td>
                       <td>{t.verified_at ? <span className="badge hit">{fmtTime(t.verified_at)}</span> : <span className="badge">미확인</span>}</td>
@@ -1141,7 +1141,7 @@ function Audit() {
             {rows?.map((r) => (
               <tr key={r.id}>
                 <td className="small" style={{ whiteSpace: "nowrap" }}>{fmtTime(r.created_at)}</td>
-                <td>{ACTION_LABEL[r.action] ?? r.action}</td>
+                <td className="nowrap">{ACTION_LABEL[r.action] ?? r.action}</td>
                 <td className="mono small">{JSON.stringify(r.detail)}</td>
               </tr>
             ))}
